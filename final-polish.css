@@ -1,0 +1,399 @@
+/* ==========================================
+   FINAL POLISH - ALL REMAINING FIXES
+   ========================================== */
+
+/* HIDE BOTTOM NAV DURING SPLASH */
+#splash-screen.active ~ .bottom-nav,
+.splash-screen.active ~ .bottom-nav {
+    display: none !important;
+}
+
+/* PRAYER TIMES - BEAUTIFUL STYLING */
+.prayer-time-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    border: 2px solid transparent;
+    margin-bottom: 1rem;
+    transition: var(--transition);
+}
+
+.prayer-time-card.current {
+    border-color: var(--primary);
+    background: linear-gradient(135deg, rgba(255, 179, 71, 0.15), rgba(108, 99, 255, 0.15));
+    box-shadow: 0 0 20px rgba(255, 179, 71, 0.2);
+}
+
+.prayer-time-info {
+    flex: 1;
+}
+
+.prayer-name {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.prayer-name-arabic {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    font-family: 'Scheherazade New', 'Amiri', serif;
+    margin-bottom: 0.5rem;
+}
+
+.prayer-countdown {
+    font-size: 0.85rem;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.prayer-time {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+/* ACHIEVEMENT SCREEN - CENTER AND FIX */
+#achievements-screen {
+    max-width: 480px !important;
+    margin: 0 auto !important;
+    width: 100% !important;
+}
+
+#achievements-screen .screen-header {
+    position: sticky;
+    top: 0;
+    background: var(--bg-dark);
+    z-index: 50;
+}
+
+#achievements-screen .achievements-grid {
+    max-width: 480px !important;
+    margin: 0 auto !important;
+    width: 100% !important;
+    padding: 1.5rem;
+    padding-bottom: 100px;
+}
+
+/* QURAN READER - FIX BUTTONS (NOT SHIFTED) */
+#reader-view .reader-controls {
+    position: fixed;
+    bottom: 70px;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+    background: var(--bg-card);
+    border-top: 1px solid var(--bg-elevated);
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    z-index: 50;
+}
+
+@media (min-width: 769px) {
+    #reader-view .reader-controls {
+        left: 50%;
+        transform: translateX(-50%);
+        right: auto;
+    }
+}
+
+#reader-view .reader-controls button {
+    flex: 1;
+    max-width: 180px;
+    padding: 1rem 1.5rem;
+    background: var(--bg-elevated);
+    border: none;
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+#reader-view .reader-controls button:active {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: var(--bg-dark);
+    transform: scale(0.95);
+}
+
+/* SURAH DROPDOWN - BEAUTIFUL STYLING */
+.quran-controls select,
+#reciter-select,
+#focus-surah,
+select {
+    padding: 0.875rem 1.25rem;
+    background: var(--bg-elevated);
+    border: 2px solid var(--bg-elevated);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    transition: var(--transition);
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23FFB347' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 3rem;
+}
+
+.quran-controls select:hover,
+select:hover {
+    border-color: var(--primary);
+    background-color: var(--surface);
+}
+
+.quran-controls select:focus,
+select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(255, 179, 71, 0.2);
+}
+
+.quran-controls label {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
+
+/* FOCUS DURATION SELECTOR */
+#focus-duration {
+    width: 100%;
+    margin-bottom: 1.5rem;
+}
+
+/* MODE SELECTION BUTTONS */
+.mode-selection {
+    padding: 1.5rem;
+    display: flex;
+    gap: 1rem;
+}
+
+.mode-selection button {
+    flex: 1;
+    padding: 1rem 1.5rem;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.mode-selection .btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: var(--bg-dark);
+}
+
+.mode-selection .btn-secondary {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+}
+
+.mode-selection button:active {
+    transform: scale(0.95);
+}
+
+/* SURAH LIST STYLING */
+.surah-list {
+    padding: 0 1.5rem 100px;
+}
+
+.surah-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 1.5rem;
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    margin-bottom: 0.75rem;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 2px solid transparent;
+}
+
+.surah-item:active {
+    border-color: var(--primary);
+    transform: scale(0.98);
+}
+
+.surah-item span:first-child {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--text-primary);
+}
+
+.surah-item span:last-child {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* PROFILE MENU - ENSURE PROPER LAYOUT */
+.profile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.5rem;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem;
+    background: var(--bg-card);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.menu-item:active {
+    background: var(--bg-elevated);
+}
+
+.menu-icon {
+    font-size: 1.5rem;
+    margin-right: 1rem;
+}
+
+.menu-label {
+    flex: 1;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.menu-arrow {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+}
+
+/* ACHIEVEMENT SCREEN - FORCE 480PX WIDTH */
+#achievements-screen,
+#achievements-screen .screen-container,
+#achievements-screen .achievements-grid {
+    max-width: 480px !important;
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+@media (min-width: 769px) {
+    #achievements-screen {
+        margin: 0 auto !important;
+    }
+}
+
+/* TIME INPUT STYLING */
+.time-input-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin: 3rem 0 2rem;
+}
+
+.time-input {
+    width: 120px;
+    height: 120px;
+    font-size: 3rem;
+    font-weight: 800;
+    text-align: center;
+    background: var(--bg-card);
+    border: 3px solid var(--primary);
+    border-radius: var(--radius-xl);
+    color: var(--primary);
+    outline: none;
+}
+
+.time-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 30px rgba(255, 179, 71, 0.3);
+}
+
+.time-unit {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.time-suggestions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+}
+
+.time-chip {
+    padding: 0.75rem 1.5rem;
+    background: var(--bg-card);
+    border: 2px solid transparent;
+    border-radius: var(--radius-lg);
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.time-chip:active,
+.time-chip.selected {
+    border-color: var(--primary);
+    background: linear-gradient(135deg, rgba(255, 179, 71, 0.1), rgba(108, 99, 255, 0.1));
+}
+
+/* FOCUS MODE READER CONTROLS - FIX */
+#focus-session .reader-controls {
+    position: fixed;
+    bottom: 70px;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+    background: var(--bg-card);
+    border-top: 1px solid var(--bg-elevated);
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    z-index: 50;
+}
+
+@media (min-width: 769px) {
+    #focus-session .reader-controls {
+        left: 50%;
+        transform: translateX(-50%);
+        right: auto;
+    }
+}
+
+#focus-session .reader-controls button {
+    flex: 1;
+    max-width: 180px;
+    padding: 1rem 1.5rem;
+    background: var(--bg-elevated);
+    border: none;
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+#focus-session .reader-controls button:active {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: var(--bg-dark);
+    transform: scale(0.95);
+}
